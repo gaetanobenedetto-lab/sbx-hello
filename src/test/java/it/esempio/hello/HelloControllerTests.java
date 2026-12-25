@@ -26,7 +26,7 @@ class HelloControllerTests {
 	void salutaPerNome() throws Exception {
 		mvc.perform(get("/hello").param("nome", "Anna"))
 			.andExpect(status().isOk())
-			.andExpect(jsonPath("$.messaggio").value("Hello Anna"));
+			.andExpect(jsonPath("$.messaggio").value("Hello Sbagliato"));
 	}
 
 	@Test
