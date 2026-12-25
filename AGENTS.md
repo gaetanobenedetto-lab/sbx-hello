@@ -10,6 +10,13 @@
 - Non inserire password, token o chiavi nel codice.
 - Se il task è ambiguo o non riesci a completarlo, fermati e spiega perché.
 
+## Contesto
+
+- Prima di aggiungere o modificare un endpoint leggi `docs/prodotto.md`: il task può non ripetere quelle regole.
+- Se le istruzioni del task indicano una cartella di skill comuni, usa quelle adatte al lavoro.
+- In caso di contraddizione vale questo ordine: `AGENTS.md`, `docs/prodotto.md`, task, skill comuni. Segnala la
+  contraddizione nella pull request.
+
 ## Progetto
 
 Java 21, Spring Boot, Maven Wrapper. Le librerie arrivano solo da Maven Central.
