@@ -30,6 +30,20 @@ class HelloControllerTests {
 	}
 
 	@Test
+	void helloAccettaNomeDiCinquantaCaratteri() throws Exception {
+		String nome = "a".repeat(50);
+		mvc.perform(get("/hello").param("nome", nome))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Hello " + nome));
+	}
+
+	@Test
+	void helloRifiutaNomeDiCinquantunoCaratteri() throws Exception {
+		mvc.perform(get("/hello").param("nome", "a".repeat(51)))
+			.andExpect(status().isBadRequest());
+	}
+
+	@Test
 	void congedaPerNome() throws Exception {
 		mvc.perform(get("/arrivederci").param("nome", "Anna"))
 			.andExpect(status().isOk())
@@ -41,6 +55,20 @@ class HelloControllerTests {
 		mvc.perform(get("/arrivederci"))
 			.andExpect(status().isOk())
 			.andExpect(jsonPath("$.messaggio").value("Arrivederci, world!"));
+	}
+
+	@Test
+	void arrivederciAccettaNomeDiCinquantaCaratteri() throws Exception {
+		String nome = "a".repeat(50);
+		mvc.perform(get("/arrivederci").param("nome", nome))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Arrivederci, " + nome + "!"));
+	}
+
+	@Test
+	void arrivederciRifiutaNomeDiCinquantunoCaratteri() throws Exception {
+		mvc.perform(get("/arrivederci").param("nome", "a".repeat(51)))
+			.andExpect(status().isBadRequest());
 	}
 
 	@Test
