@@ -38,4 +38,15 @@ class SbxHelloApplicationTests {
 				.value("Anna"));
 	}
 
+	@Test
+	void documentaEndpointArrivederci() throws Exception {
+		mvc.perform(get("/v3/api-docs"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.paths['/arrivederci']").exists())
+			.andExpect(jsonPath("$.paths['/arrivederci'].get.summary")
+				.value("Congeda una persona"))
+			.andExpect(jsonPath("$.paths['/arrivederci'].get.description")
+				.value("Restituisce un saluto di congedo per il nome indicato."));
+	}
+
 }
