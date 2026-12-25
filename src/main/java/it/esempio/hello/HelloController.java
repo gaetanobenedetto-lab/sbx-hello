@@ -14,6 +14,12 @@ public class HelloController {
 		return new Saluto("Hello " + nome);
 	}
 
+	@GetMapping("/arrivederci")
+	@Operation(summary = "Saluta una persona", description = "Restituisce un saluto di congedo per il nome indicato.")
+	public Saluto arrivederci(@RequestParam(defaultValue = "world") String nome) {
+		return new Saluto("Arrivederci, " + nome + "!");
+	}
+
 	public record Saluto(String messaggio) {
 	}
 
