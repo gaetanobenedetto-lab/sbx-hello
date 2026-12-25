@@ -2,9 +2,11 @@ package it.esempio.hello;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 public class HelloController {
@@ -19,6 +21,16 @@ public class HelloController {
 	@Operation(summary = "Congeda una persona", description = "Restituisce un saluto di congedo per il nome indicato.")
 	public Saluto arrivederci(@RequestParam(defaultValue = "world") String nome) {
 		return new Saluto("Arrivederci, " + nome + "!");
+	}
+
+	@GetMapping("/buongiorno")
+	@Operation(summary = "Augura il buongiorno a una persona",
+		description = "Restituisce un messaggio di buongiorno per il nome indicato.")
+	public Saluto buongiorno(@Parameter(example = "Anna") @RequestParam(defaultValue = "world") String nome) {
+		if (nome.length() > 50) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Il nome non può superare 50 caratteri.");
+		}
+		return new Saluto("Buongiorno, " + nome + "!");
 	}
 
 	public record Saluto(String messaggio) {
