@@ -43,4 +43,32 @@ class HelloControllerTests {
 			.andExpect(jsonPath("$.messaggio").value("Arrivederci, world!"));
 	}
 
+	@Test
+	void auguraBuongiornoPerNome() throws Exception {
+		mvc.perform(get("/buongiorno").param("nome", "Anna"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Buongiorno, Anna!"));
+	}
+
+	@Test
+	void auguraBuongiornoAlMondoSenzaNome() throws Exception {
+		mvc.perform(get("/buongiorno"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Buongiorno, world!"));
+	}
+
+	@Test
+	void accettaNomeDiCinquantaCaratteri() throws Exception {
+		String nome = "a".repeat(50);
+		mvc.perform(get("/buongiorno").param("nome", nome))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Buongiorno, " + nome + "!"));
+	}
+
+	@Test
+	void rifiutaNomeDiOltreCinquantaCaratteri() throws Exception {
+		mvc.perform(get("/buongiorno").param("nome", "a".repeat(51)))
+			.andExpect(status().isBadRequest());
+	}
+
 }
