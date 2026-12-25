@@ -16,7 +16,7 @@ public class HelloController {
 	}
 
 	@GetMapping("/arrivederci")
-	@Operation(summary = "Saluta una persona", description = "Restituisce un saluto di congedo per il nome indicato.")
+	@Operation(summary = "Congeda una persona", description = "Restituisce un saluto di congedo per il nome indicato.")
 	public Saluto arrivederci(@RequestParam(defaultValue = "world") String nome) {
 		return new Saluto("Arrivederci, " + nome + "!");
 	}
