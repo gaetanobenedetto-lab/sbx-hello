@@ -31,7 +31,11 @@ class SbxHelloApplicationTests {
 				.value("API per ottenere saluti personalizzati."))
 			.andExpect(jsonPath("$.paths['/hello']").exists())
 			.andExpect(jsonPath("$.paths['/hello'].get.description")
-				.value("Restituisce un saluto per il nome indicato."));
+				.value("Restituisce un saluto per il nome indicato."))
+			.andExpect(jsonPath("$.paths['/hello'].get.parameters[0].name")
+				.value("nome"))
+			.andExpect(jsonPath("$.paths['/hello'].get.parameters[0].example")
+				.value("Anna"));
 	}
 
 }
