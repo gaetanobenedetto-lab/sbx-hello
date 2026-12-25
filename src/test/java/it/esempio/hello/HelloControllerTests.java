@@ -29,4 +29,18 @@ class HelloControllerTests {
 			.andExpect(jsonPath("$.messaggio").value("Hello Anna"));
 	}
 
+	@Test
+	void congedaPerNome() throws Exception {
+		mvc.perform(get("/arrivederci").param("nome", "Anna"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Arrivederci, Anna!"));
+	}
+
+	@Test
+	void congedaIlMondoSenzaNome() throws Exception {
+		mvc.perform(get("/arrivederci"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Arrivederci, world!"));
+	}
+
 }
