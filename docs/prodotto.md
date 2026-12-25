@@ -12,5 +12,5 @@ anche quando il task non le ripete.
 
 ## Stato attuale
 
-`/hello` e `/arrivederci` non rispettano ancora la regola 3. Vanno adeguati con un task dedicato, non insieme ad altre
-modifiche.
+Tutti gli endpoint (`/hello`, `/arrivederci` e `/buongiorno`) rifiutano i nomi oltre 50 caratteri e accettano nomi
+di 50 caratteri.

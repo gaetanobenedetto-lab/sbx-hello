@@ -14,12 +14,14 @@ public class HelloController {
 	@GetMapping("/hello")
 	@Operation(summary = "Saluta una persona", description = "Restituisce un saluto per il nome indicato.")
 	public Saluto hello(@Parameter(example = "Anna") @RequestParam(defaultValue = "world") String nome) {
+		validaNome(nome);
 		return new Saluto("Hello " + nome);
 	}
 
 	@GetMapping("/arrivederci")
 	@Operation(summary = "Congeda una persona", description = "Restituisce un saluto di congedo per il nome indicato.")
 	public Saluto arrivederci(@RequestParam(defaultValue = "world") String nome) {
+		validaNome(nome);
 		return new Saluto("Arrivederci, " + nome + "!");
 	}
 
@@ -27,10 +29,14 @@ public class HelloController {
 	@Operation(summary = "Augura il buongiorno a una persona",
 		description = "Restituisce un messaggio di buongiorno per il nome indicato.")
 	public Saluto buongiorno(@Parameter(example = "Anna") @RequestParam(defaultValue = "world") String nome) {
+		validaNome(nome);
+		return new Saluto("Buongiorno, " + nome + "!");
+	}
+
+	private void validaNome(String nome) {
 		if (nome.length() > 50) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Il nome non può superare 50 caratteri.");
 		}
-		return new Saluto("Buongiorno, " + nome + "!");
 	}
 
 	public record Saluto(String messaggio) {
