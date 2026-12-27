@@ -127,4 +127,14 @@ class HelloControllerTests {
 			.andExpect(status().isBadRequest());
 	}
 
+	@Test
+	void rifiutaNomiVuotiOSoloSpaziSuTuttiGliEndpoint() throws Exception {
+		for (String endpoint : new String[] { "/hello", "/arrivederci", "/buongiorno", "/buonasera" }) {
+			mvc.perform(get(endpoint).param("nome", ""))
+				.andExpect(status().isBadRequest());
+			mvc.perform(get(endpoint).param("nome", "   \t"))
+				.andExpect(status().isBadRequest());
+		}
+	}
+
 }
