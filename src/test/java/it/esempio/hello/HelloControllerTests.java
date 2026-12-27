@@ -23,6 +23,30 @@ class HelloControllerTests {
 	}
 
 	@Test
+	void parametroNomeVuotoContinuaAUsareWorldInTuttiGliEndpoint() throws Exception {
+		mvc.perform(get("/hello").param("nome", ""))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Hello world"));
+		mvc.perform(get("/arrivederci").param("nome", ""))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Arrivederci, world!"));
+		mvc.perform(get("/buongiorno").param("nome", ""))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Buongiorno, world!"));
+		mvc.perform(get("/buonasera").param("nome", ""))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Buonasera, world!"));
+	}
+
+	@Test
+	void rifiutaNomeCompostoSoloDaSpaziInTuttiGliEndpoint() throws Exception {
+		mvc.perform(get("/hello").param("nome", "   ")).andExpect(status().isBadRequest());
+		mvc.perform(get("/arrivederci").param("nome", "   ")).andExpect(status().isBadRequest());
+		mvc.perform(get("/buongiorno").param("nome", "   ")).andExpect(status().isBadRequest());
+		mvc.perform(get("/buonasera").param("nome", "   ")).andExpect(status().isBadRequest());
+	}
+
+	@Test
 	void salutaPerNome() throws Exception {
 		mvc.perform(get("/hello").param("nome", "Anna"))
 			.andExpect(status().isOk())
