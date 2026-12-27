@@ -59,4 +59,14 @@ class SbxHelloApplicationTests {
 				.value("Restituisce un messaggio di buongiorno per il nome indicato."));
 	}
 
+	@Test
+	void documentaEndpointBuonasera() throws Exception {
+		mvc.perform(get("/v3/api-docs"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.paths['/buonasera'].get.summary")
+				.value("Augura la buonasera a una persona"))
+			.andExpect(jsonPath("$.paths['/buonasera'].get.description")
+				.value("Restituisce un messaggio di buonasera per il nome indicato."));
+	}
+
 }

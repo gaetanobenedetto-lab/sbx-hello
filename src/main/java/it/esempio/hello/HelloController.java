@@ -33,6 +33,14 @@ public class HelloController {
 		return new Saluto("Buongiorno, " + nome + "!");
 	}
 
+	@GetMapping("/buonasera")
+	@Operation(summary = "Augura la buonasera a una persona",
+		description = "Restituisce un messaggio di buonasera per il nome indicato.")
+	public Saluto buonasera(@Parameter(example = "Anna") @RequestParam(defaultValue = "world") String nome) {
+		validaNome(nome);
+		return new Saluto("Buonasera, " + nome + "!");
+	}
+
 	private void validaNome(String nome) {
 		if (nome.length() > 50) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Il nome non può superare 50 caratteri.");
