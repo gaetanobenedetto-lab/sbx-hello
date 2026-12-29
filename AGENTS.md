@@ -17,11 +17,22 @@
 - In caso di contraddizione vale questo ordine: `AGENTS.md`, `docs/prodotto.md`, task, skill comuni. Segnala la
   contraddizione nella pull request.
 
+## Prove dell'applicazione avviata
+
+`./smoke/prova.sh` avvia l'applicazione e la prova con chiamate vere e un browser. Va lanciato prima del commit.
+
+- Se aggiungi un endpoint o un bottone, aggiungi le sue prove in un **file nuovo** in `smoke/prove/`, usando
+  `smoke/aiuti.mjs`.
+- Non modificare e non cancellare i file che ci sono già in `smoke/`, se il task non nomina `smoke/`.
+- Se una prova esistente fallisce, di solito è sbagliato il codice, non la prova. Se pensi il contrario, spiegalo nella
+  pull request.
+
 ## Progetto
 
 Java 21, Spring Boot, Maven Wrapper. Le librerie arrivano solo da Maven Central.
 
 ```bash
 ./mvnw test              # esegue i test
+./smoke/prova.sh         # avvia l'applicazione e la prova
 ./mvnw spring-boot:run   # avvia su http://localhost:8081
 ```
