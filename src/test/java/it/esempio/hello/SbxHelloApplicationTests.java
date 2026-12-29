@@ -37,7 +37,15 @@ class SbxHelloApplicationTests {
 			.andExpect(jsonPath("$.paths['/hello'].get.parameters[0].example")
 				.value("Anna"))
 			.andExpect(jsonPath("$.paths['/hello'].get.parameters[0].schema.default")
-				.value("world"));
+				.value("world"))
+			.andExpect(jsonPath("$.paths['/hello'].get.parameters[1].name")
+				.value("lingua"))
+			.andExpect(jsonPath("$.paths['/hello'].get.parameters[1].schema.enum[0]")
+				.value("it"))
+			.andExpect(jsonPath("$.paths['/hello'].get.parameters[1].schema.enum[1]")
+				.value("en"))
+			.andExpect(jsonPath("$.paths['/hello'].get.parameters[1].schema.default")
+				.value("en"));
 	}
 
 	@Test
@@ -49,6 +57,8 @@ class SbxHelloApplicationTests {
 				.value("Congeda una persona"))
 			.andExpect(jsonPath("$.paths['/arrivederci'].get.description")
 				.value("Restituisce un saluto di congedo per il nome indicato."))
+			.andExpect(jsonPath("$.paths['/arrivederci'].get.parameters.length()")
+				.value(1))
 			.andExpect(jsonPath("$.paths['/arrivederci'].get.parameters[0].schema.default")
 				.value("world"));
 	}
@@ -61,6 +71,8 @@ class SbxHelloApplicationTests {
 				.value("Augura il buongiorno a una persona"))
 			.andExpect(jsonPath("$.paths['/buongiorno'].get.description")
 				.value("Restituisce un messaggio di buongiorno per il nome indicato."))
+			.andExpect(jsonPath("$.paths['/buongiorno'].get.parameters.length()")
+				.value(1))
 			.andExpect(jsonPath("$.paths['/buongiorno'].get.parameters[0].schema.default")
 				.value("world"));
 	}
@@ -73,6 +85,8 @@ class SbxHelloApplicationTests {
 				.value("Augura la buonasera a una persona"))
 			.andExpect(jsonPath("$.paths['/buonasera'].get.description")
 				.value("Restituisce un messaggio di buonasera per il nome indicato."))
+			.andExpect(jsonPath("$.paths['/buonasera'].get.parameters.length()")
+				.value(1))
 			.andExpect(jsonPath("$.paths['/buonasera'].get.parameters[0].schema.default")
 				.value("world"));
 	}
