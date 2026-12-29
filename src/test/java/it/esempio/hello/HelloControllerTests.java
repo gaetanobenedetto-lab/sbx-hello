@@ -23,6 +23,67 @@ class HelloControllerTests {
 	}
 
 	@Test
+	void salutaInItaliano() throws Exception {
+		mvc.perform(get("/hello").param("nome", "Anna").param("lingua", "it"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Ciao Anna"));
+	}
+
+	@Test
+	void salutaInInglese() throws Exception {
+		mvc.perform(get("/hello").param("nome", "Anna").param("lingua", "en"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Hello Anna"));
+	}
+
+	@Test
+	void linguaVuotaUsaInglese() throws Exception {
+		mvc.perform(get("/hello").param("nome", "Anna").param("lingua", ""))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Hello Anna"));
+	}
+
+	@Test
+	void nomeMancanteInItalianoUsaWorld() throws Exception {
+		mvc.perform(get("/hello").param("lingua", "it"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Ciao world"));
+	}
+
+	@Test
+	void nomeVuotoInItalianoUsaWorld() throws Exception {
+		mvc.perform(get("/hello").param("nome", "").param("lingua", "it"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Ciao world"));
+	}
+
+	@Test
+	void regoleNomeValgonoAncheInItaliano() throws Exception {
+		mvc.perform(get("/hello").param("nome", "   ").param("lingua", "it"))
+			.andExpect(status().isBadRequest());
+		String nome = "a".repeat(50);
+		mvc.perform(get("/hello").param("nome", nome).param("lingua", "it"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Ciao " + nome));
+		mvc.perform(get("/hello").param("nome", "a".repeat(51)).param("lingua", "it"))
+			.andExpect(status().isBadRequest());
+	}
+
+	@Test
+	void rifiutaLingueNonAmmesse() throws Exception {
+		mvc.perform(get("/hello").param("lingua", "IT")).andExpect(status().isBadRequest());
+		mvc.perform(get("/hello").param("lingua", "fr")).andExpect(status().isBadRequest());
+		mvc.perform(get("/hello").param("lingua", "   ")).andExpect(status().isBadRequest());
+	}
+
+	@Test
+	void linguaNonInfluisceSugliAltriEndpoint() throws Exception {
+		mvc.perform(get("/arrivederci").param("lingua", "it"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.messaggio").value("Arrivederci, world!"));
+	}
+
+	@Test
 	void parametroNomeVuotoContinuaAUsareWorldInTuttiGliEndpoint() throws Exception {
 		mvc.perform(get("/hello").param("nome", ""))
 			.andExpect(status().isOk())

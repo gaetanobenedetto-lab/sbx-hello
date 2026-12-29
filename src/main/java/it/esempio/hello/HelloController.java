@@ -15,9 +15,16 @@ public class HelloController {
 	@GetMapping("/hello")
 	@Operation(summary = "Saluta una persona", description = "Restituisce un saluto per il nome indicato.")
 	public Saluto hello(@Parameter(example = "Anna", schema = @Schema(defaultValue = "world"))
-		@RequestParam(defaultValue = "world") String nome) {
+		@RequestParam(defaultValue = "world") String nome,
+		@Parameter(description = "Lingua del saluto", schema = @Schema(allowableValues = { "it", "en" }, defaultValue = "en"))
+		@RequestParam(defaultValue = "en") String lingua) {
 		validaNome(nome);
-		return new Saluto("Hello " + nome);
+		return switch (lingua) {
+			case "it" -> new Saluto("Ciao " + nome);
+			case "en" -> new Saluto("Hello " + nome);
+			default -> throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+				"La lingua deve essere 'it' o 'en'.");
+		};
 	}
 
 	@GetMapping("/arrivederci")
